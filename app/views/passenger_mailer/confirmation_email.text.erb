@@ -1,0 +1,25 @@
+Flight Booking Confirmation
+
+Hello <%= @passenger.name %>,
+
+Your flight booking has been confirmed! Here are your booking details:
+
+BOOKING INFORMATION
+==================
+Booking ID: #<%= @booking.id %>
+Passenger: <%= @passenger.name %>
+
+FLIGHT DETAILS
+==============
+Flight: <%= @flight.departure_airport.code %> → <%= @flight.arrival_airport.code %>
+Departure: <%= @flight.departure_datetime.strftime("%B %d, %Y at %I:%M %p") %>
+Duration: <%= @flight.duration_formatted %>
+Departure Airport: <%= @flight.departure_airport.code %>
+Arrival Airport: <%= @flight.arrival_airport.code %>
+
+Please arrive at the airport at least 2 hours before your scheduled departure time.
+
+Thank you for choosing our flight booking service!
+
+Best regards,
+Flight Booker Team

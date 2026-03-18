@@ -1,0 +1,19 @@
+<h1>Your Bookings for <%= @email %></h1>
+
+<% if @bookings.any? %>
+  <ul>
+    <% @bookings.each do |booking| %>
+      <li style="margin-bottom: 1em;">
+        <strong>Booking #<%= booking.id %></strong> - 
+        Flight: <%= booking.flight.departure_airport.code %> to <%= booking.flight.arrival_airport.code %> 
+        on <%= booking.flight.departure_datetime.strftime("%B %d, %Y at %I:%M %p") %><br>
+        <%= link_to "View Booking Details", booking_path(booking) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No bookings found.</p>
+<% end %>
+
+<br>
+<%= link_to "← Back to Search", search_bookings_path %>

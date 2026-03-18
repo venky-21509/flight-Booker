@@ -1,0 +1,24 @@
+<h1>Find Your Booking</h1>
+
+<% if @error %>
+  <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
+    <%= @error %>
+  </div>
+<% end %>
+
+<p>Enter your email address to find all your bookings.</p>
+
+<%= form_with url: search_bookings_path, method: :post, data: { turbo: false } do |f| %>
+  <div>
+    <%= f.label :email, "Email Address" %>
+    <%= f.email_field :email,
+        placeholder: "email used when booking",
+        value: @email %>
+  </div>
+
+  <%= f.submit "Find Booking" %>
+
+<% end %>
+
+<br>
+<%= link_to "← Back to Search Flights", root_path %>
