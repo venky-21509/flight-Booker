@@ -1,32 +1,45 @@
-<h1>Booking Confirmed!</h1>
+<div class="fade-in">
+  <h1>Booking Confirmed!</h1>
 
-<% if notice %>
-  <p style="color: green;"><%= notice %></p>
-<% end %>
-
-<div style="background: #f0fff0; border: 1px solid #9f9; padding: 15px; margin-bottom: 20px;">
-  <h2>Flight Details</h2>
-  <p>
-    <strong>Booking ID:</strong> 
-    <strong>Route:</strong>
-      <%= @flight.departure_airport.code %> &rarr; <%= @flight.arrival_airport.code %><br>
-    <strong>Date:</strong> <%= @flight.departure_datetime.strftime("%B %d, %Y") %><br>
-    <strong>Departure:</strong> <%= @flight.departure_time %><br>
-    <strong>Duration:</strong> <%= @flight.duration_formatted %>
-  </p>
-</div>
-
-<div>
-  <h2>Passengers (<%= @booking.total_passengers %>)</h2>
-  <% @booking.passengers.each_with_index do |passenger, index| %>
-    <div style="border: 1px solid #ccc; padding: 10px; margin: 5px 0;">
-      <strong>Passenger <%= index + 1 %>:</strong>
-      <%= passenger.name %> &mdash; <%= passenger.email %>
+  <% if notice %>
+    <div class="alert alert-success">
+      <p><%= notice %></p>
     </div>
   <% end %>
-</div>
 
-<br>
-<%= link_to "← Search Again", root_path %>
-&nbsp;|&nbsp;
-<%= link_to "Find a Booking", search_bookings_path %>
+  <div class="confirmation-card">
+    <div class="card-header">
+      <h2>✈️ Flight Details</h2>
+      <p class="booking-id">Booking ID: <%= @booking.id %></p>
+    </div>
+    <div class="card-body">
+      <p>
+        <strong>Route:</strong>
+          <%= @flight.departure_airport.code %> → <%= @flight.arrival_airport.code %><br>
+        <strong>Date:</strong> <%= @flight.departure_datetime.strftime("%B %d, %Y") %><br>
+        <strong>Departure:</strong> <%= @flight.departure_time %><br>
+        <strong>Duration:</strong> <%= @flight.duration_formatted %>
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Passengers (<%= @booking.total_passengers %>)</h2>
+    <% @booking.passengers.each_with_index do |passenger, index| %>
+      <div class="passenger-card">
+        <div class="passenger-header">
+          <span class="passenger-number">Passenger <%= index + 1 %></span>
+        </div>
+        <div class="card-body">
+          <strong><%= passenger.name %></strong> — <%= passenger.email %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="text-center mt-2">
+    <%= link_to "← Search Again", root_path, class: "btn btn-secondary" %>
+    &nbsp;|&nbsp;
+    <%= link_to "Find a Booking", search_bookings_path, class: "btn btn-secondary" %>
+  </div>
+</div>

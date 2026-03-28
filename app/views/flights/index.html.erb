@@ -1,71 +1,85 @@
 
-<p style="text-align: right;">
-  <%= link_to "Find My Booking →", search_bookings_path %>
-</p>
+<div class="text-right mb-2">
+  <%= link_to "Find My Booking →", search_bookings_path, class: "btn btn-secondary" %>
+</div>
 
-<h1>Search Flights</h1>
+<div class="fade-in">
+  <h1>Search Flights</h1>
 
-<%= form_with url: flights_path, method: :get, data: { turbo: false } do |f| %>
+  <div class="form-container">
+    <%= form_with url: flights_path, method: :get, data: { turbo: false } do |f| %>
 
-  <div>
-    <%= f.label :departure_code, "From" %>
-    <%= f.collection_select :departure_code, @airports, :code, :code,
-        { prompt: "Select departure airport" },
-        { selected: params[:departure_code] } %>
+      <div class="form-group">
+        <%= f.label :departure_code, "From", class: "form-label" %>
+        <%= f.collection_select :departure_code, @airports, :code, :code,
+            { prompt: "Select departure airport" },
+            { class: "form-control", selected: params[:departure_code] } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :arrival_code, "To", class: "form-label" %>
+        <%= f.collection_select :arrival_code, @airports, :code, :code,
+            { prompt: "Select arrival airport" },
+            { class: "form-control", selected: params[:arrival_code] } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :date, "Date", class: "form-label" %>
+        <%= f.select :date,
+            @available_dates.map { |d| [d.strftime("%B %d, %Y"), d.to_s] },
+            { prompt: "Select date" },
+            { class: "form-control", selected: params[:date] } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :num_passengers, "Passengers", class: "form-label" %>
+        <%= f.select :num_passengers, (1..4),
+            { prompt: "Select passengers" },
+            { class: "form-control", selected: params[:num_passengers] } %>
+      </div>
+
+      <%= f.submit "Search Flights", class: "btn btn-primary" %>
+    <% end %>
   </div>
 
-  <div>
-    <%= f.label :arrival_code, "To" %>
-    <%= f.collection_select :arrival_code, @airports, :code, :code,
-        { prompt: "Select arrival airport" },
-        { selected: params[:arrival_code] } %>
-  </div>
+  <% if @flights %>
+    <h2>Available Flights</h2>
 
-  <div>
-    <%= f.label :date, "Date" %>
-    <%= f.select :date,
-        @available_dates.map { |d| [d.strftime("%B %d, %Y"), d.to_s] },
-        { prompt: "Select date" },
-        { selected: params[:date] } %>
-  </div>
+    <% if @flights.empty? %>
+      <div class="alert alert-info">
+        <p>No flights found for that route and date. Try a different search.</p>
+      </div>
+    <% else %>
+      <%= form_with url: new_booking_path, method: :get, data: { turbo: false } do |f| %>
 
-  <div>
-    <%= f.label :num_passengers, "Passengers" %>
-    <%= f.select :num_passengers, (1..4),
-        { prompt: "Select passengers" },
-        { selected: params[:num_passengers] } %>
-  </div>
+        <% @flights.each do |flight| %>
+          <div class="flight-card">
+            <div class="flight-route">
+              <%= f.radio_button :flight_id, flight.id %>
+              <%= f.label "flight_id_#{flight.id}" do %>
+                <%= flight.departure_airport.code %> → <%= flight.arrival_airport.code %>
+              <% end %>
+            </div>
 
-  <%= f.submit "Search Flights" %>
-<% end %>
+            <div class="flight-details">
+              <div class="flight-detail">
+                <span>🛫</span>
+                <span>Departs: <%= flight.departure_time %></span>
+              </div>
+              <div class="flight-detail">
+                <span>⏱️</span>
+                <span>Duration: <%= flight.duration_formatted %></span>
+              </div>
+            </div>
+          </div>
+        <% end %>
 
-<% if @flights %>
-  <hr>
-  <h2>Available Flights</h2>
+        <%= f.hidden_field :num_passengers, value: @num_passengers %>
 
-  <% if @flights.empty? %>
-    <p>No flights found for that route and date. Try a different search.</p>
-  <% else %>
-    <%= form_with url: new_booking_path, method: :get, data: { turbo: false } do |f| %>
-
-      <% @flights.each do |flight| %>
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
-
-          <%= f.radio_button :flight_id, flight.id %>
-
-          <%= f.label "flight_id_#{flight.id}" do %>
-            <strong>
-              <%= flight.departure_airport.code %> &rarr; <%= flight.arrival_airport.code %>
-            </strong>
-            &nbsp;|&nbsp; Departs: <%= flight.departure_time %>
-            &nbsp;|&nbsp; Duration: <%= flight.duration_formatted %>
-          <% end %>
+        <div class="text-center mt-2">
+          <%= f.submit "Book Selected Flight →", class: "btn btn-success" %>
         </div>
       <% end %>
-
-      <%= f.hidden_field :num_passengers, value: @num_passengers %>
-
-      <%= f.submit "Book Selected Flight →" %>
     <% end %>
   <% end %>
-<% end %>
+</div>
