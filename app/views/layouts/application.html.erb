@@ -10,8 +10,6 @@
 
     <%= yield :head %>
 
-
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -21,6 +19,22 @@
   </head>
 
   <body>
-    <%= yield %>
+    <div class="main-wrapper">
+      <header class="nav-header">
+        <div class="container">
+          <div class="nav-content">
+            <%= link_to "✈️ Flight Booker", root_path, class: "nav-brand" %>
+            <nav class="nav-links">
+              <%= link_to "Search Flights", root_path, class: "nav-link" %>
+              <%= link_to "Find Booking", search_bookings_path, class: "nav-link" %>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <%= yield %>
+      </main>
+    </div>
   </body>
 </html>
